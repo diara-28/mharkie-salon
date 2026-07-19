@@ -136,38 +136,23 @@ export default function PricingPage() {
         maxWidth: 900,
         margin: "0 auto",
       }}>
-        <div className="reveal glass-card" style={{ padding: 40 }}>
-          <h2 style={{ fontFamily: "'Cormorant Garant', serif", fontSize: "1.8rem", color: "#FAF7F2", textAlign: "center", marginBottom: 8 }}>
-            À La Carte Pricing
-          </h2>
-          <p style={{ fontSize: "0.85rem", color: "rgba(250,247,242,0.4)", textAlign: "center", marginBottom: 32 }}>
-            Individual services for clients who know exactly what they want.
-          </p>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0 }}>
-            {[
-              ["Wash & Blowout", "₦8,000–₦14,000"],
-              ["Box Braids", "₦15,000–₦35,000"],
-              ["Hair Treatment", "₦12,000–₦20,000"],
-              ["Wig Installation", "₦20,000–₦40,000"],
-              ["Full Glam Makeup", "₦18,000–₦30,000"],
-              ["Manicure", "₦6,000–₦12,000"],
-              ["Pedicure", "₦7,000–₦14,000"],
-              ["Nail Art", "₦3,000–₦8,000"],
-            ].map(([service, price], i) => (
-              <div key={service} style={{
-                padding: "14px 16px",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                borderBottom: i < 6 ? "1px solid rgba(201,168,76,0.08)" : "none",
-                borderRight: i % 2 === 0 ? "1px solid rgba(201,168,76,0.08)" : "none",
-              }}>
-                <span style={{ fontSize: "0.87rem", color: "rgba(250,247,242,0.65)" }}>{service}</span>
-                <span style={{ fontSize: "0.87rem", color: "#C9A84C", fontFamily: "'Cormorant Garant', serif" }}>{price}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+       <div className="price-grid">
+  {[
+    ["Wash & Blowout", "₦8,000–₦14,000"],
+    ["Box Braids", "₦15,000–₦35,000"],
+    ["Hair Treatment", "₦12,000–₦20,000"],
+    ["Wig Installation", "₦20,000–₦40,000"],
+    ["Full Glam Makeup", "₦18,000–₦30,000"],
+    ["Manicure", "₦6,000–₦12,000"],
+    ["Pedicure", "₦7,000–₦14,000"],
+    ["Nail Art", "₦3,000–₦8,000"],
+  ].map(([service, price]) => (
+    <div key={service} className="price-row">
+      <span style={{ fontSize: "0.87rem", color: "rgba(250,247,242,0.65)" }}>{service}</span>
+      <span style={{ fontSize: "0.87rem", color: "#C9A84C", fontFamily: "'Cormorant Garant', serif" }}>{price}</span>
+    </div>
+  ))}
+</div>
       </section>
     </div>
   );

@@ -206,3 +206,38 @@ body {
 .form-field:focus { border-color: var(--gold); }
 .form-field::placeholder { color: rgba(250,247,242,0.3); }
 .form-field option { background: #1A1A24; color: var(--ivory); }
+
+
+/* A la carte pricing table */
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.price-row {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+.price-row:nth-child(odd) {
+  border-right: 1px solid rgba(201,168,76,0.08);
+}
+.price-row:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+@media (max-width: 640px) {
+  .price-grid {
+    grid-template-columns: 1fr;
+  }
+  .price-row {
+    border-right: none;
+  }
+  .price-row:nth-last-child(-n+2) {
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+  .price-row:last-child {
+    border-bottom: none;
+  }
+}
